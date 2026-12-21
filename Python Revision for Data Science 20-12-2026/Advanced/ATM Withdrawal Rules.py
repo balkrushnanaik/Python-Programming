@@ -1,15 +1,13 @@
-pin_flag = input("Enter your pin flag: ").lower()
+pin_flag = input("Enter your pin flag: ").strip().lower()
 balance = float(input("Enter your bank balance: "))
-daily_limit = float(input("Enter your today\'s remaining limit: "))
+daily_limit = float(input("Enter today's remaining limit: "))
 amount = float(input("Enter amount to withdraw: "))
-
-
 
 if pin_flag == "yes":
     if amount > 0:
-        if amount <= daily_limit:
-            if amount % 100 == 0:
-                if amount <= 10000:
+        if amount % 100 == 0:
+            if amount <= 10000:
+                if amount <= daily_limit:
                     if amount <= balance:
                         balance = balance - amount
                         print(f"Transaction successful | New balance: {balance:.2f}")
@@ -25,6 +23,3 @@ if pin_flag == "yes":
         print("Transaction declined: invalid amount")
 else:
     print("Transaction declined: invalid PIN")
-
-
-
