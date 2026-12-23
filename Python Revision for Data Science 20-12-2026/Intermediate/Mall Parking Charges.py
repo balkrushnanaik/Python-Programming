@@ -1,4 +1,4 @@
-hours = int(input())
+hours = int(input("Enter the number of hours parked: "))
 
 if hours < 0:
     print("Invalid hours")
